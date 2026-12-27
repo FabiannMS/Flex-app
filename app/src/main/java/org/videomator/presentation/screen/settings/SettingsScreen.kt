@@ -4,6 +4,8 @@ import androidx.compose.ui.res.stringResource
 import org.videomator.R
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,9 +52,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.videomator.BuildConfig
 import org.videomator.domain.repository.AppSettingsRepository
@@ -311,6 +318,54 @@ private fun SettingsContent(
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
+        // FLEX STUDIO Brand Banner
+        Card(
+            shape = RoundedCornerShape(20.dp),
+            colors = androidx.compose.material3.CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface,
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.flex_studio_logo_img),
+                    contentDescription = stringResource(R.string.app_name),
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(14.dp)),
+                )
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.ExtraBold,
+                        letterSpacing = 1.sp,
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Text(
+                        text = "${stringResource(R.string.creator_label)}: ${stringResource(R.string.creator_name)}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                    Text(
+                        text = stringResource(R.string.copyright_notice),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+
         // Simple mode / introduction (school-friendly UI)
         SettingsSection(title = stringResource(R.string.simple_mode_section)) {
             SwitchSettingItem(
@@ -434,37 +489,16 @@ private fun SettingsContent(
                 value = BuildConfig.VERSION_NAME
             )
             InfoItem(
+                title = stringResource(R.string.creator_label),
+                value = stringResource(R.string.creator_name)
+            )
+            InfoItem(
+                title = stringResource(R.string.copyright_label),
+                value = stringResource(R.string.copyright_notice)
+            )
+            InfoItem(
                 title = stringResource(R.string.license),
                 value = "AGPL-3.0-only"
-            )
-        }
-
-        // Links Section (website, source repo, donations, contact)
-        SettingsSection(title = "Links") {
-            LinkItem(
-                title = stringResource(R.string.website),
-                value = "naxod.com/videomator/",
-                onClick = { onOpenLink("https://naxod.com/videomator/") }
-            )
-            LinkItem(
-                title = stringResource(R.string.source_code),
-                value = "git.naxod.com/luca/videomator",
-                onClick = { onOpenLink("https://git.naxod.com/luca/videomator") }
-            )
-            LinkItem(
-                title = stringResource(R.string.donate_liberapay),
-                value = "liberapay.com/Naxod",
-                onClick = { onOpenLink("https://liberapay.com/Naxod/") }
-            )
-            LinkItem(
-                title = stringResource(R.string.donate_kofi),
-                value = "ko-fi.com/naxod",
-                onClick = { onOpenLink("https://ko-fi.com/naxod") }
-            )
-            LinkItem(
-                title = stringResource(R.string.contact),
-                value = "lab@naxod.com",
-                onClick = { onOpenLink("mailto:lab@naxod.com") }
             )
         }
     }
@@ -488,10 +522,11 @@ private fun SettingsSection(
         )
 
         Card(
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(16.dp),
             colors = androidx.compose.material3.CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surface,
-            )
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f)),
         ) {
             Column(
                 modifier = Modifier

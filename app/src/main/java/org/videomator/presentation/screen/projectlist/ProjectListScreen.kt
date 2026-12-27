@@ -7,6 +7,7 @@ import org.videomator.R
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -70,13 +71,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -140,7 +148,45 @@ fun ProjectListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("VideomatorNG", style = MaterialTheme.typography.titleLarge) },
+                title = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.flex_studio_logo_img),
+                            contentDescription = stringResource(R.string.app_name),
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier
+                                .size(34.dp)
+                                .clip(RoundedCornerShape(9.dp))
+                        )
+                        Text(
+                            text = buildAnnotatedString {
+                                withStyle(
+                                    SpanStyle(
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                ) {
+                                    append("FLEX ")
+                                }
+                                withStyle(
+                                    SpanStyle(
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.primary,
+                                    )
+                                ) {
+                                    append("STUDIO")
+                                }
+                            },
+                            style = MaterialTheme.typography.titleLarge,
+                            letterSpacing = 1.2.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                },
                 actions = {
                     if (selectedIds.isNotEmpty()) {
                         IconButton(onClick = { selectedIds = emptySet() }) {
@@ -157,7 +203,8 @@ fun ProjectListScreen(
                     IconButton(onClick = onSettingsClick) {
                         Icon(
                             Icons.Filled.Settings,
-                            contentDescription = stringResource(R.string.settings)
+                            contentDescription = stringResource(R.string.settings),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 },
@@ -167,16 +214,24 @@ fun ProjectListScreen(
             )
         },
         floatingActionButton = {
-            androidx.compose.material3.FloatingActionButton(
+            androidx.compose.material3.ExtendedFloatingActionButton(
                 onClick = { showNewProjectDialog = true },
                 containerColor = MaterialTheme.colorScheme.primary,
                 contentColor = MaterialTheme.colorScheme.onPrimary,
-            ) {
-                Icon(
-                    Icons.Filled.Add,
-                    contentDescription = stringResource(R.string.new_project)
-                )
-            }
+                shape = RoundedCornerShape(16.dp),
+                icon = {
+                    Icon(
+                        Icons.Filled.Add,
+                        contentDescription = stringResource(R.string.new_project)
+                    )
+                },
+                text = {
+                    Text(
+                        stringResource(R.string.new_project),
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+            )
         },
     ) { paddingValues ->
         Box(
@@ -240,7 +295,7 @@ fun ProjectListScreen(
                                     },
                                     textStyle = MaterialTheme.typography.bodyMedium,
                                     singleLine = true,
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(14.dp),
                                     colors = OutlinedTextFieldDefaults.colors(
                                         focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                                         unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -257,14 +312,23 @@ fun ProjectListScreen(
                                     ),
                                     modifier = Modifier.weight(1f)
                                 )
-                                IconButton(onClick = { sortByName = !sortByName }) {
+                                IconButton(
+                                    onClick = { sortByName = !sortByName },
+                                    modifier = Modifier
+                                        .size(48.dp)
+                                        .background(
+                                            MaterialTheme.colorScheme.surfaceVariant,
+                                            RoundedCornerShape(14.dp),
+                                        )
+                                ) {
                                     Icon(
                                         if (sortByName) Icons.Filled.SortByAlpha else Icons.Filled.Sort,
                                         contentDescription = if (sortByName) {
                                             stringResource(R.string.sort_by_date)
                                         } else {
                                             stringResource(R.string.sort_by_name)
-                                        }
+                                        },
+                                        tint = MaterialTheme.colorScheme.primary,
                                     )
                                 }
                             }
@@ -580,6 +644,26 @@ private fun ProjectListContent(
                 onDuplicateClick = { onProjectDuplicateClick(project) }
             )
         }
+        item(key = "flex_studio_copyright") {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp, bottom = 72.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.copyright_notice),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                )
+                Text(
+                    text = "${stringResource(R.string.creator_label)}: ${stringResource(R.string.creator_name)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                )
+            }
+        }
     }
 }
 
@@ -591,27 +675,37 @@ private fun EmptyProjectsView(
     onNewProjectClick: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 32.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            Icons.Filled.MoreVert,
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
+        Image(
+            painter = painterResource(id = R.drawable.flex_studio_logo_img),
+            contentDescription = stringResource(R.string.app_name),
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(88.dp)
+                .clip(RoundedCornerShape(22.dp))
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         Text(
             stringResource(R.string.no_projects_yet),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             stringResource(R.string.create_first_project),
             style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(28.dp))
+        Text(
+            text = "${stringResource(R.string.copyright_notice)} · ${stringResource(R.string.creator_name)}",
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
         )
     }
 }
@@ -669,11 +763,9 @@ private fun ProjectCard(
         // Selection = outline only (Material 3 style), no fill: the card keeps
         // its surface color and gets a primary border plus a check icon.
         border = if (isSelected) {
-            androidx.compose.foundation.BorderStroke(
-                2.dp, MaterialTheme.colorScheme.primary,
-            )
+            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
         } else {
-            null
+            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.65f))
         }
     ) {
         Column(
@@ -702,7 +794,9 @@ private fun ProjectCard(
                         painter = BitmapPainter(thumb!!.asImageBitmap()),
                         contentDescription = null,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(40.dp)
+                        modifier = Modifier
+                            .size(48.dp)
+                            .clip(RoundedCornerShape(12.dp))
                     )
                 } else {
                     // Placeholder: audio projects get the waveform icon (same
@@ -710,10 +804,10 @@ private fun ProjectCard(
                     // first-frame thumbnail is not ready yet
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(48.dp)
                             .background(
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                                MaterialTheme.shapes.small
+                                MaterialTheme.colorScheme.primaryContainer,
+                                RoundedCornerShape(12.dp)
                             ),
                         contentAlignment = Alignment.Center
                     ) {

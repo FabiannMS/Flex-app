@@ -318,7 +318,7 @@
     <string name="onboarding_back">Zurück</string>
     <string name="onboarding_next">Weiter</string>
     <string name="onboarding_start">Los geht\'s!</string>
-    <string name="onboarding_welcome_title">Willkommen bei VideomatorNG</string>
+    <string name="onboarding_welcome_title">Willkommen bei FLEX STUDIO</string>
     <string name="onboarding_welcome_text">Hier schneidest du deine eigenen Videos – direkt auf dem Handy, ohne Internet und ohne Konto.</string>
     <string name="onboarding_import_title">Videos und Fotos holen</string>
     <string name="onboarding_import_text">Lege ein neues Projekt an und tippe oben auf +. Wähle Videos, Fotos oder Musik von deinem Handy aus.</string>
@@ -377,4 +377,10 @@
     <string name="text_cancel">Abbrechen</string>
     <string name="text_need_base_video">Zuerst ein Video importieren: Text wird über einem Video angezeigt</string>
     <string name="text_failed">Text konnte nicht erstellt werden: %1$s</string>
+    <!-- FLEX STUDIO branding -->
+    <string name="app_name">FLEX STUDIO</string>
+    <string name="creator_label">Ersteller</string>
+    <string name="creator_name">Veyrion</string>
+    <string name="copyright_label">Copyright</string>
+    <string name="copyright_notice">Copyright © 2026 FLEX STUDIO</string>
 </resources>

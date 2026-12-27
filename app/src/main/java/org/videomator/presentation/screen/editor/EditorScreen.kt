@@ -1608,8 +1608,8 @@ private fun TimelineArea(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(trackHeight)
-                        .background(Color(0xFF1A1A1A))
-                        .border(0.5.dp, Color(0xFF2E2E2E))
+                        .background(Color(0xFF101520))
+                        .border(0.5.dp, Color(0xFF232D42))
                 )
             }
 
@@ -1739,8 +1739,8 @@ private fun TimelineArea(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(trackHeight)
-                                .background(Color(0xFF1A1A1A))
-                                .border(0.5.dp, Color(0xFF2E2E2E))
+                                .background(Color(0xFF101520))
+                                .border(0.5.dp, Color(0xFF232D42))
                                 // Consume taps: this row is not a clip lane
                                 .pointerInput(Unit) { detectTapGestures {} }
                                 .padding(horizontal = 8.dp),
@@ -1804,7 +1804,7 @@ private fun TimelineArea(
                         Text(
                             "Tap a \"+\" (on a track or in the top bar) to import audio files",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF9E9E9E),
+                            color = Color(0xFF8C9AB5),
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
                                 .padding(start = 16.dp, top = 12.dp)
@@ -1838,7 +1838,7 @@ internal fun RulerCanvas(
         modifier = Modifier
             .width(widthDp)
             .height(36.dp)
-            .background(Color(0xFF2B2B2B))
+            .background(Color(0xFF171E2E))
             .pointerInput(pxPerMs, markers, onRangeSelect != null) {
                 awaitEachGesture {
                     val down = awaitFirstDown(requireUnconsumed = false)
@@ -1946,7 +1946,7 @@ internal fun RulerCanvas(
                 val x = t * pxPerMs
                 if (x > width) break
                 drawLine(
-                    color = Color(0xFF666666),
+                    color = Color(0xFF4E5E7A),
                     start = Offset(x, size.height * 0.55f),
                     end = Offset(x, size.height),
                     strokeWidth = 1f
@@ -1964,7 +1964,7 @@ internal fun RulerCanvas(
             // Range selection highlight
             rangeSel?.let { (a, b) ->
                 drawRect(
-                    color = Color(0x662EC685),
+                    color = Color(0x5529B6F6),
                     topLeft = Offset(minOf(a, b), 0f),
                     size = androidx.compose.ui.geometry.Size(kotlin.math.abs(b - a), size.height),
                 )
@@ -2031,7 +2031,7 @@ internal fun PlayheadLine(
             .offset(x = (playheadMs * pxPerMs / density.density).dp)
             .width(2.dp)
             .height(height)
-            .background(Color(0xFF2EC685))
+            .background(Color(0xFFFFB020))
     )
 }
 
@@ -2060,8 +2060,8 @@ internal fun TrackHeader(
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .background(if (selected) color.copy(alpha = 0.25f) else Color(0xFF232323))
-            .border(0.5.dp, Color(0xFF3A3A3A))
+            .background(if (selected) color.copy(alpha = 0.28f) else Color(0xFF151C2B))
+            .border(0.5.dp, Color(0xFF2A3650))
             .clickable { onSelect() }
             // Long-press opens the track settings sheet (rename, pan, ...)
             .pointerInput(Unit) {
@@ -2086,7 +2086,7 @@ internal fun TrackHeader(
                 Icon(
                     Icons.Filled.Delete,
                     contentDescription = stringResource(R.string.remove_layer),
-                    tint = Color(0xFF9E9E9E),
+                    tint = Color(0xFF8C9AB5),
                     modifier = Modifier
                         .size(16.dp)
                         .clickable { onRemove() }
@@ -2100,19 +2100,19 @@ internal fun TrackHeader(
                 HeaderButton(
                     text = "M",
                     active = track.isMuted,
-                    color = Color(0xFFE53935),
+                    color = Color(0xFFFF5A5F),
                     onClick = onToggleMute
                 )
                 HeaderButton(
                     text = "S",
                     active = track.isSolo,
-                    color = Color(0xFF2EC685),
+                    color = Color(0xFF29B6F6),
                     onClick = onToggleSolo
                 )
                 Text(
                     quantityString(R.plurals.n_clips, track.clips.size),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF9E9E9E),
+                    color = Color(0xFF8C9AB5),
                     maxLines = 1
                 )
             }
@@ -2129,7 +2129,7 @@ internal fun TrackHeader(
                 Icon(
                     Icons.Filled.Delete,
                     contentDescription = stringResource(R.string.remove_track),
-                    tint = Color(0xFF9E9E9E),
+                    tint = Color(0xFF8C9AB5),
                     modifier = Modifier
                         .size(16.dp)
                         .clickable { onRemove() }
@@ -2174,7 +2174,7 @@ internal fun MiniVolumeSlider(
             val cy = size.height / 2f
             val x = value.coerceIn(0f, 1f) * w
             drawLine(
-                color = Color(0xFF555555),
+                color = Color(0xFF3B4A66),
                 start = Offset(0f, cy),
                 end = Offset(w, cy),
                 strokeWidth = 4f,
@@ -2202,7 +2202,7 @@ internal fun HeaderButton(
     Box(
         modifier = Modifier
             .size(24.dp)
-            .background(if (active) color else Color(0xFF3A3A3A), CircleShape)
+            .background(if (active) color else Color(0xFF273247), CircleShape)
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
@@ -2244,8 +2244,8 @@ internal fun TrackLane(
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .background(if (track.id % 2 == 0) Color(0xFF1D1D1D) else Color(0xFF212121))
-            .border(0.5.dp, Color(0xFF2E2E2E))
+            .background(if (track.id % 2 == 0) Color(0xFF0E131D) else Color(0xFF121825))
+            .border(0.5.dp, Color(0xFF232D42))
     ) {
         track.clips.forEach { clip ->
             ClipBlock(
@@ -2275,7 +2275,7 @@ internal fun TrackLane(
                     .offset(x = (dropPointMs * dpPerMs).dp)
                     .width(2.dp)
                     .height(height)
-                    .background(Color(0xFF2EC685))
+                    .background(Color(0xFF29B6F6))
             )
         }
 

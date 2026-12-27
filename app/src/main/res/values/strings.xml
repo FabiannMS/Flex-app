@@ -318,7 +318,7 @@
     <string name="onboarding_back">Back</string>
     <string name="onboarding_next">Next</string>
     <string name="onboarding_start">Let\'s go!</string>
-    <string name="onboarding_welcome_title">Welcome to VideomatorNG</string>
+    <string name="onboarding_welcome_title">Welcome to FLEX STUDIO</string>
     <string name="onboarding_welcome_text">Edit your own videos right on your phone – no internet, no account needed.</string>
     <string name="onboarding_import_title">Add videos and photos</string>
     <string name="onboarding_import_text">Create a new project and tap + at the top. Pick videos, photos or music from your phone.</string>
@@ -377,4 +377,10 @@
     <string name="text_cancel">Cancel</string>
     <string name="text_need_base_video">Import a video first: text is shown on top of a video</string>
     <string name="text_failed">Could not create the text: %1$s</string>
+    <!-- FLEX STUDIO branding -->
+    <string name="app_name">FLEX STUDIO</string>
+    <string name="creator_label">Creator</string>
+    <string name="creator_name">Veyrion</string>
+    <string name="copyright_label">Copyright</string>
+    <string name="copyright_notice">Copyright © 2026 FLEX STUDIO</string>
 </resources>

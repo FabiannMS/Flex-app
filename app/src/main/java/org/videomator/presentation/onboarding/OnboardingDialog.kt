@@ -1,5 +1,7 @@
 package org.videomator.presentation.onboarding
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,8 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.ContentCut
@@ -31,10 +35,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -74,6 +82,8 @@ fun OnboardingDialog(onFinish: () -> Unit) {
     ) {
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surface,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.7f)),
             tonalElevation = 6.dp,
             modifier = Modifier
                 .padding(24.dp)
@@ -84,18 +94,29 @@ fun OnboardingDialog(onFinish: () -> Unit) {
                 modifier = Modifier.padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(88.dp)
-                        .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        page.icon,
-                        contentDescription = null, // decorative, the title says it
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                        modifier = Modifier.size(44.dp),
+                if (index == 0) {
+                    Image(
+                        painter = painterResource(id = R.drawable.flex_studio_logo_img),
+                        contentDescription = stringResource(R.string.app_name),
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(92.dp)
+                            .clip(RoundedCornerShape(24.dp)),
                     )
+                } else {
+                    Box(
+                        modifier = Modifier
+                            .size(88.dp)
+                            .background(MaterialTheme.colorScheme.primaryContainer, RoundedCornerShape(24.dp)),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            page.icon,
+                            contentDescription = null, // decorative, the title says it
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier.size(44.dp),
+                        )
+                    }
                 }
                 Spacer(Modifier.height(20.dp))
                 Text(
@@ -119,7 +140,8 @@ fun OnboardingDialog(onFinish: () -> Unit) {
                     ONBOARDING_PAGES.indices.forEach { i ->
                         Box(
                             modifier = Modifier
-                                .size(if (i == index) 10.dp else 8.dp)
+                                .height(8.dp)
+                                .width(if (i == index) 24.dp else 8.dp)
                                 .background(
                                     if (i == index) MaterialTheme.colorScheme.primary
                                     else MaterialTheme.colorScheme.outlineVariant,
@@ -143,11 +165,15 @@ fun OnboardingDialog(onFinish: () -> Unit) {
                             Text(stringResource(R.string.onboarding_skip))
                         }
                     }
-                    Button(onClick = { if (isLast) onFinish() else index++ }) {
+                    Button(
+                        onClick = { if (isLast) onFinish() else index++ },
+                        shape = RoundedCornerShape(12.dp),
+                    ) {
                         Text(
                             stringResource(
                                 if (isLast) R.string.onboarding_start else R.string.onboarding_next
-                            )
+                            ),
+                            fontWeight = FontWeight.SemiBold,
                         )
                     }
                 }

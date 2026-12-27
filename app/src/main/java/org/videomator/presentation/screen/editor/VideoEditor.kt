@@ -798,8 +798,8 @@ fun VideoTimelineArea(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(trackHeight)
-                        .background(Color(0xFF1A1A1A))
-                        .border(0.5.dp, Color(0xFF2E2E2E))
+                        .background(Color(0xFF101520))
+                        .border(0.5.dp, Color(0xFF232D42))
                 )
             }
 
@@ -953,8 +953,8 @@ fun VideoTimelineArea(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(trackHeight)
-                                .background(Color(0xFF1A1A1A))
-                                .border(0.5.dp, Color(0xFF2E2E2E))
+                                .background(Color(0xFF101520))
+                                .border(0.5.dp, Color(0xFF232D42))
                                 // Consume taps: this row is not a clip lane
                                 .pointerInput(Unit) { detectTapGestures {} }
                                 .padding(horizontal = 8.dp),
@@ -1057,7 +1057,7 @@ fun VideoTimelineArea(
                         Text(
                             "Tap a \"+\" (on a video lane or in the top bar) to import video files",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = Color(0xFF9E9E9E),
+                            color = Color(0xFF8C9AB5),
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
                                 .padding(start = 16.dp, top = 12.dp)
@@ -1091,8 +1091,8 @@ private fun VideoTrackHeader(
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .background(if (selected) color.copy(alpha = 0.25f) else Color(0xFF232323))
-            .border(0.5.dp, Color(0xFF3A3A3A))
+            .background(if (selected) color.copy(alpha = 0.28f) else Color(0xFF151C2B))
+            .border(0.5.dp, Color(0xFF2A3650))
             .clickable { onSelect() }
             .padding(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -1109,14 +1109,14 @@ private fun VideoTrackHeader(
                 HeaderButton(
                     text = "M",
                     active = track.isMuted,
-                    color = Color(0xFFE53935),
+                    color = Color(0xFFFF5A5F),
                     onClick = onToggleMute
                 )
                 if (track.isOverlay) {
                     Text(
                         "PiP",
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFF2196F3),
+                        color = Color(0xFF29B6F6),
                         modifier = Modifier.align(Alignment.CenterVertically)
                     )
                 }
@@ -1128,7 +1128,7 @@ private fun VideoTrackHeader(
             Icon(
                 Icons.Filled.Delete,
                 contentDescription = stringResource(R.string.remove_video_track),
-                tint = Color(0xFF9E9E9E),
+                tint = Color(0xFF8C9AB5),
                 modifier = Modifier
                     .size(18.dp)
                     .clickable { onRemove() }
@@ -1137,7 +1137,7 @@ private fun VideoTrackHeader(
                 Text(
                     quantityString(R.plurals.n_clips, track.clips.size),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color(0xFF9E9E9E)
+                    color = Color(0xFF8C9AB5)
                 )
             }
         }
@@ -1173,8 +1173,8 @@ private fun VideoTrackLane(
         modifier = Modifier
             .fillMaxWidth()
             .height(height)
-            .background(if (track.id % 2 == 0) Color(0xFF1D1D1D) else Color(0xFF212121))
-            .border(0.5.dp, Color(0xFF2E2E2E))
+            .background(if (track.id % 2 == 0) Color(0xFF0E131D) else Color(0xFF121825))
+            .border(0.5.dp, Color(0xFF232D42))
     ) {
         track.clips.forEach { clip ->
             VideoClipBlock(
@@ -1212,7 +1212,7 @@ private fun VideoTrackLane(
                     .offset(x = (dropPointMs * dpPerMs).dp)
                     .width(2.dp)
                     .height(height)
-                    .background(Color(0xFF2EC685))
+                    .background(Color(0xFF29B6F6))
             )
         }
 

@@ -15,5 +15,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "VideomatorNG"
+rootProject.name = "FLEX STUDIO"
 include(":app")

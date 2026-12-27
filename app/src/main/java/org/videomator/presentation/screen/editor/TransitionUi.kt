@@ -173,8 +173,8 @@ internal fun TransitionMarkers(
                 .size(size)
                 .clip(CircleShape)
                 .background(
-                    if (active) MaterialTheme.colorScheme.primary
-                    else Color(0xCC424242)
+                    if (active) MaterialTheme.colorScheme.tertiary
+                    else Color(0xDD1F293B)
                 )
                 .clickable { onClick(clip.id) },
             contentAlignment = Alignment.Center,
@@ -182,7 +182,7 @@ internal fun TransitionMarkers(
             Icon(
                 Icons.Filled.Compare,
                 contentDescription = description,
-                tint = if (active) MaterialTheme.colorScheme.onPrimary else Color(0xFFBDBDBD),
+                tint = if (active) MaterialTheme.colorScheme.onTertiary else Color(0xFFB4C2DA),
                 modifier = Modifier.size(14.dp),
             )
         }
